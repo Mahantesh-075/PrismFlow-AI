@@ -1,0 +1,1 @@
+{"id":"youtube_thumbnail","name":"YouTube thumbnail","base_prompt":"{subject}, widescreen editorial thumbnail, bold silhouette, {color_palette}, {title_text}","negative_prompt":"blur, watermarks, clutter, illegible type","default_tier":1,"aspect_ratio":"16:9","ui_variables":["subject","color_palette","title_text"],"width":1280,"height":720}

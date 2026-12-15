@@ -1,0 +1,30 @@
+x-api: &api
+  build: ./backend
+  env_file: .env
+  environment:
+    REDIS_URL: redis://redis:6379/0
+  volumes:
+    - assets:/srv/.data
+  depends_on:
+    redis:
+      condition: service_healthy
+services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+  backend:
+    <<: *api
+    ports: ["127.0.0.1:8000:8000"]
+  worker:
+    <<: *api
+    command: celery -A app.worker:celery worker --concurrency=2 -l warning
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [backend]
+volumes:
+  assets:

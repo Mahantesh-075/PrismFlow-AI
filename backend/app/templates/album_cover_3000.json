@@ -1,0 +1,1 @@
+{"id":"album_cover_3000","name":"Album cover","base_prompt":"{subject}, square album sleeve, tactile print grain, {color_palette}, {title_text}","negative_prompt":"watermark, frame, distortion","default_tier":3,"aspect_ratio":"1:1","ui_variables":["subject","color_palette","title_text"],"width":3000,"height":3000}
